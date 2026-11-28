@@ -274,6 +274,8 @@ N에 숫자를 직접 넣어보면 차이가 확실하게 보인다.
 
 ![흐름도](../images/timecomplexity.png)
 
+_참조 - https://www.bigocheatsheet.com/_
+
 # 응용 문제풀이 (단순답 / 개선안)
 
 ## 정올 3135 writeup(누적합)
