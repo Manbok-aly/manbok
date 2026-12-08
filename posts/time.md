@@ -3,7 +3,7 @@ title: 시간복잡도 줄이기 # 필수
 category: blog # 필수 (아래 표 중 하나)
 date: 2026-11-25 # 필수, YYYY-MM-DD
 summary: 시간복잡도 정리 & 풀이 # 선택 (없으면 본문 앞부분 사용)
-cover: ../images/time-1.png # 선택, 목록 카드 썸네일
+cover: ../images/time-1.webp # 선택, 목록 카드 썸네일
 draft: false # 선택, true면 사이트에 올라가지 않음
 ---
 
@@ -98,7 +98,7 @@ n이 충분히 커지면 𝑓(n)이 g(n)의 상수배를 넘지 않는다는 뜻
 
 #### `𝑓(n) ≤ c·g(n)` (n ≥ n₀ 인 모든 n에 대해, c > 0)
 
-![빅오 그래프](../images/big-o.png)
+![빅오 그래프](../images/big-o.webp)
 
 풀어서 말하면, 아무리 느려도 이 정도보다 느려지지는 않는다는 뜻이다.
 
@@ -116,7 +116,7 @@ c = 3, n₀ = 3으로 잡았을 때 n ≥ 3에서 항상 2n + 3 ≤ 3n이므로 
 
 #### `𝑓(n) ≥ c·g(n)` (n ≥ n₀ 인 모든 n에 대해, c > 0)
 
-![빅 오메가 그래프](../images/big-omega.png)
+![빅 오메가 그래프](../images/big-omega.webp)
 
 아무리 빨라도 이 정도보다 빠를 수는 없다는 뜻이다.
 
@@ -134,7 +134,7 @@ c = 3, n₀ = 1로 잡았을 때 n ≥ 1에서 3n^2 + 2n ≥ 3n^2이므로 `Ω(n
 
 #### `c1·g(n) ≤ 𝑓(n) ≤ c2·g(n)` (n ≥ n₀ 인 모든 n에 대해)
 
-![빅 세타 그래프](../images/big-theta.png)
+![빅 세타 그래프](../images/big-theta.webp)
 
 위아래가 모두 g(n)으로 막혀 있으므로 정확히 그만큼 증가한다는 뜻이다.
 
@@ -252,7 +252,7 @@ N에 숫자를 직접 넣어 보면 차이가 분명하게 드러난다. N = 1,0
 
 ![복잡도별 그래프](../images/timecomplexity.png)
 
-_참조 - https://www.bigocheatsheet.com/_
+_참조 - <https://www.bigocheatsheet.com/>_
 
 N이 100이면 2^N은 이미 10^30을 넘어서 현실적인 시간 안에 끝나지 않는다.
 알고리즘을 개선한다는 것은 이 목록에서 한 칸이라도 위로 올라가는 일이라고 볼 수 있다.
