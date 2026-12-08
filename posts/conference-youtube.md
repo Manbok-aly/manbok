@@ -3,7 +3,7 @@ title: "[Black Hat USA 2026] LANJack 발표 리뷰"
 category: papers
 date: 2026-11-25
 summary: 해외 컨퍼런스 영상 리뷰
-cover: ../images/blackhat.png # 선택, 목록 카드 썸네일
+cover: ../images/blackhat.webp # 선택, 목록 카드 썸네일
 draft: false # 선택, true면 사이트에 올라가지 않음
 ---
 
@@ -53,7 +53,7 @@ DNS Rebinding은 이 전화번호부를 공격자가 직접 운영하면서 **�
 ### 공격 흐름 (5단계)
 
 
-![흐름도](../images/flowwork-lan.png)
+![흐름도](../images/flowwork-lan.webp)
  
 #### 1. 숨기 + 실행 경로 확보
  
