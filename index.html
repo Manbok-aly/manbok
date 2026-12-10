@@ -69,81 +69,37 @@
     .nav-links { display: flex; align-items: center; gap: 2px; }
     .nav-links a { font-size: .88rem; color: var(--text-mid); padding: 7px 12px; }
     .nav-links a:hover { color: var(--brand); }
-    .nav-links a.nav-cta {
-      margin-left: 10px; font-weight: 600; padding: 7px 16px;
-      color: var(--brand-ink); background: var(--brand); border-radius: var(--radius-sm);
-    }
-    .nav-links a.nav-cta:hover { color: var(--brand-ink); }
     .nav-toggle { display: none; background: none; border: 1px solid var(--border-light); color: var(--text); border-radius: var(--radius-sm); padding: 5px 12px; font-size: 1.15rem; cursor: pointer; }
 
     /* ===================== HERO ===================== */
-    .hero { padding-block: 36px 64px; }
-    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-    .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .hero { padding-block: 48px 24px; }
+    .profile-row { display: flex; align-items: center; gap: 18px; }
+    .avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-light); background: var(--surface-2); }
+    .avatar-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.6rem; font-weight: 700; color: var(--brand); }
+    .profile-links { margin-left: auto; display: flex; gap: 10px; }
+    .profile-links a {
+      width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+      color: var(--brand-ink); background: var(--brand); border-radius: 50%;
+    }
+    .profile-links a:hover { background: #fde047; }
+    .profile-links svg { width: 20px; height: 20px; }
+    .profile-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
 
-    .intro { grid-column: span 8; display: flex; flex-direction: column; padding: 44px; }
-    .eyebrow {
-      align-self: flex-start; display: inline-flex; align-items: center; gap: 9px;
-      font-family: var(--mono); font-size: .76rem; color: var(--text-mid); margin-bottom: 26px;
+    /* ===================== LOBBY ===================== */
+    .lobby-sec { padding-block: 32px 24px; }
+    .lobby { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .lobby-tile {
+      display: flex; flex-direction: column; gap: 6px; min-height: 150px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
     }
-    .eyebrow .pulse { width: 8px; height: 8px; background: var(--brand); }
-
-    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.2; letter-spacing: -.03em; font-weight: 700; }
-    .hero h1 .grad {
-      background: var(--brand); color: var(--brand-ink); padding: 0 .12em;
-      -webkit-box-decoration-break: clone; box-decoration-break: clone;
-    }
-    .hero .lead { color: var(--text-mid); font-size: 1.06rem; margin-top: 20px; max-width: 48ch; }
-    .hero .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-size: .93rem; font-weight: 600; padding: 11px 20px; border-radius: var(--radius-sm);
-      border: 1px solid transparent; cursor: pointer;
-    }
-    .btn-primary { background: var(--brand); color: var(--brand-ink); }
-    .btn-ghost { border-color: var(--border-light); color: var(--text); }
-    .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
-
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-      margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border);
-    }
-    .hero .actions + .hero-stats { margin-top: 40px; }
-    .hero-stats .st .n { font-family: var(--mono); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
-    .hero-stats .st .l { font-size: .8rem; color: var(--text-dim); margin-top: 2px; }
-
-    /* profile tile */
-    .profile-card { grid-column: span 4; display: flex; flex-direction: column; padding: 28px; }
-    .profile-top { display: flex; align-items: center; gap: 16px; }
-    .avatar-ring { width: 84px; height: 84px; flex: none; border-radius: 50%; }
-    .avatar, .avatar-fallback { width: 100%; height: 100%; border-radius: 50%; display: block; border: 1px solid var(--border-light); background: var(--surface-2); }
-    .avatar { object-fit: cover; }
-    .avatar-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--brand); }
-    .profile-card .profile-name { font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
-    .profile-card .handle { font-family: var(--mono); color: var(--text-dim); font-size: .82rem; }
-    .profile-card .meta { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 11px; }
-    .profile-card .meta li { display: flex; align-items: center; gap: 11px; font-size: .88rem; color: var(--text-mid); list-style: none; overflow-wrap: anywhere; }
-    .profile-card .meta svg { width: 16px; height: 16px; color: var(--text-dim); flex: none; }
-    .profile-card .socials { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
-    .profile-card .socials a {
-      flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
-      font-size: .84rem; font-weight: 500; color: var(--text-mid);
-      border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 10px;
-    }
-    .profile-card .socials a:hover { color: var(--brand); border-color: var(--brand); }
-    .profile-card .socials svg { width: 15px; height: 15px; }
-
-    /* category shortcuts */
-    .quick-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-    .quick {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-      padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius);
-    }
-    .quick:hover { border-color: var(--brand); }
-    .quick .q-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: .75rem; color: var(--text-dim); }
-    .quick .q-num { color: var(--brand); }
-    .quick .q-count { min-width: 26px; text-align: center; color: var(--text-mid); }
-    .quick .q-name { font-size: .95rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; }
+    .lobby-tile:hover { border-color: var(--brand); }
+    .lobby-tile .l-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -.01em; }
+    .lobby-tile .l-latest { color: var(--text-mid); font-size: .88rem; line-height: 1.55; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .lobby-tile .l-count { margin-top: auto; font-family: var(--mono); font-size: .76rem; color: var(--text-dim); }
+    .lobby-tile:hover .l-count { color: var(--brand); }
+    .sec-head .back { font-size: .86rem; color: var(--text-mid); }
+    .sec-head .back:hover { color: var(--brand); }
+    main > .split:first-child { border-top: 0; }
 
     /* ===================== SECTIONS ===================== */
     section.sec { padding-block: 56px; scroll-margin-top: calc(var(--nav-h) + 8px); }
@@ -158,13 +114,30 @@
       display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
     }
     .sec-head .left { display: flex; flex-direction: column; gap: 8px; }
-    .sec-head .kicker { font-family: var(--mono); font-size: .78rem; color: var(--brand); }
     .sec-head h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
-    .sec-head .desc { color: var(--text-dim); font-size: .9rem; line-height: 1.65; }
     .sec-head .count { font-family: var(--mono); font-size: .76rem; color: var(--text-dim); }
 
-    /* ===================== CARDS ===================== */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-content: start; }
+    main { min-height: calc(100vh - var(--nav-h) - 110px); }
+
+    /* ===================== POST LIST (board style) ===================== */
+    .grid { display: flex; flex-direction: column; border-top: 1px solid var(--border-light); }
+    .post-row {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: baseline; gap: 16px;
+      padding: 13px 8px; border-bottom: 1px solid var(--border); font-size: .95rem;
+    }
+    a.post-row:hover { background: var(--surface); }
+    a.post-row:hover .r-title { color: var(--brand); }
+    .post-row .r-num, .post-row .r-date { font-family: var(--mono); font-size: .78rem; color: var(--text-dim); white-space: nowrap; }
+    .post-row .r-num { text-align: center; }
+    .post-row .r-main { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .post-row .r-title { font-weight: 600; overflow-wrap: anywhere; flex: 0 0 auto; max-width: 100%; }
+    .post-row .r-summary { color: var(--text-dim); font-size: .84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 0; }
+    .post-row-head { padding-block: 9px; font-size: .78rem; color: var(--text-dim); background: var(--bg-2); }
+    .post-row-head .r-main { justify-content: center; }
+    .post-row-head .r-date { min-width: 6.5em; text-align: center; }
+
+    /* cards (lobby sections listed in HOME_SECTIONS in scripts/build.js) */
+    .grid.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-content: start; border-top: 0; }
     .card {
       position: relative; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px; overflow: hidden;
@@ -178,36 +151,9 @@
 
     /* empty state */
     .empty {
-      grid-column: 1 / -1;
-      display: flex; align-items: center; gap: 16px;
-      border: 1px dashed var(--border-light); border-radius: var(--radius);
-      padding: 20px 22px;
+      color: var(--text-dim); font-size: .9rem; text-align: center;
+      border-bottom: 1px solid var(--border); padding: 28px 8px;
     }
-    .empty .ic { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex: none; }
-    .empty .ic svg { width: 20px; height: 20px; color: var(--text-dim); }
-    .empty .t { font-size: .9rem; line-height: 1.65; color: var(--text-dim); }
-    .empty .t b { color: var(--text); font-weight: 600; }
-    .empty .t span { font-family: var(--mono); font-size: .76rem; }
-
-    /* ===================== ABOUT ===================== */
-    .about-text { max-width: 62ch; }
-    .about-text p { color: var(--text-mid); font-size: 1.04rem; }
-    .about-text p + p { margin-top: 16px; }
-    .about-text .hl { color: var(--text); font-weight: 600; }
-
-    /* ===================== CONTACT ===================== */
-    .contact {
-      display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; flex-wrap: wrap;
-      background: var(--brand); color: var(--brand-ink);
-      border-radius: var(--radius); padding: 44px;
-    }
-    .contact h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
-    .contact p { color: rgba(10, 10, 10, .72); margin-top: 8px; }
-    .contact .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .contact .btn-primary { background: var(--brand-ink); color: var(--brand); }
-    .contact .btn-ghost { border-color: var(--brand-ink); color: var(--brand-ink); }
-    .contact .btn-ghost:hover { background: var(--brand-ink); color: var(--brand); }
-    .contact :is(a, button):focus-visible { outline-color: var(--brand-ink); }
 
     /* ===================== FOOTER ===================== */
     footer.site { border-top: 1px solid var(--border); margin-top: 24px; padding: 28px 0; }
@@ -217,30 +163,20 @@
     .foot-inner .links a { font-size: .85rem; color: var(--text-mid); }
     .foot-inner .links a:hover { color: var(--brand); }
 
-    /* to top */
-    .totop { position: fixed; right: 24px; bottom: 24px; width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--brand); border: 0; color: var(--brand-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 90; }
-    .totop.show { opacity: 1; pointer-events: auto; }
-
     /* reveal: a plain fade-in */
     .reveal { opacity: 0; transition: opacity .4s ease; }
     .reveal.in { opacity: 1; }
 
     /* ===================== RESPONSIVE ===================== */
     @media (max-width: 960px) {
-      .intro, .profile-card { grid-column: 1 / -1; }
-      .quick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .split { grid-template-columns: minmax(0, 1fr); }
       .sec-head { position: static; }
     }
     @media (max-width: 560px) {
-      .hero { padding-block: 20px 48px; }
-      .intro { padding: 28px 24px; }
-      .profile-card { padding: 24px; }
-      .quick-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .bento { gap: 12px; }
+      .hero { padding-block: 32px 20px; }
       section.sec { padding-block: 44px; }
-      .contact { padding: 32px 24px; }
-      .empty { align-items: flex-start; }
+      .post-row { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; }
+      .post-row .r-summary { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -257,7 +193,6 @@
       <a href="#top" class="logo"><span class="dot"></span>manbok<b>.dev</b></a>
       <button class="nav-toggle" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">≡</button>
       <nav class="nav-links" id="menu">
-        <a href="#about">About</a>
         <a href="#skills">개인기술</a>
         <a href="#dev">개발</a>
         <a href="#ctf">CTF</a>
@@ -265,7 +200,6 @@
         <a href="#blog">기술문서</a>
         <a href="#papers">논문</a>
         <a href="#awards">공모전</a>
-        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -273,132 +207,35 @@
   <!-- ===================== HERO ===================== -->
   <main id="top">
     <section class="hero wrap">
-      <div class="bento">
-        <div class="tile intro reveal">
-          <span class="eyebrow"><span class="pulse"></span>Security Developer · Pwnable · Reversing</span>
-          <h1>보안 공부 <span class="grad">기록</span>을<br />남기는 곳입니다.</h1>
-          <p class="lead">
-            시스템이 어디서 무너지는지 코드 수준까지 파고들고, 찾은 취약점은 익스플로잇과 도구로 직접 구현합니다.
-            개발 · CTF · 버그바운티 · 연구 활동의 결과물을 이곳에 정리했습니다.
-          </p>
-          <div class="actions">
-            <a href="#dev" class="btn btn-primary">
-              작업 둘러보기
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#contact" class="btn btn-ghost">연락하기</a>
-          </div>
-          <div class="hero-stats">
-            <div class="st"><div class="n">Pwn</div><div class="l">주력 · Pwnable / Reversing</div></div>
-            <div class="st"><div class="n">KF3</div><div class="l">HSPACE Knights Frontier</div></div>
-            <div class="st"><div class="n">6</div><div class="l">활동 카테고리</div></div>
-          </div>
+      <div class="profile-row">
+        <img class="avatar" src="profile.webp" alt="Manbok 프로필 사진"
+             onerror="this.outerHTML='<div class=&quot;avatar avatar-fallback&quot;>M</div>'" />
+        <h1 class="profile-name">Manbok</h1>
+        <div class="profile-links">
+          <a href="https://github.com/Manbok-aly" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          </a>
+          <a href="mailto:namu1825@naver.com" aria-label="이메일 보내기" title="namu1825@naver.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </a>
         </div>
-
-        <!-- Profile -->
-        <aside class="tile profile-card reveal">
-          <!--
-            프로필 사진: 저장소 루트의 profile.webp 를 사용합니다.
-            파일이 없거나 이름이 다르면 이니셜(M)이 대신 표시됩니다.
-          -->
-          <div class="profile-top">
-            <div class="avatar-ring">
-              <img class="avatar" src="profile.webp" alt="Manbok 프로필 사진"
-                   onerror="this.outerHTML='<div class=&quot;avatar-fallback&quot;>M</div>'" />
-            </div>
-            <div>
-              <h2 class="profile-name">Manbok</h2>
-              <div class="handle">Security Developer · @Manbok-aly</div>
-            </div>
-          </div>
-          <ul class="meta">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
-              충남대학교 환경소재공학과
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
-              정보보안학과 복수전공
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21v-7M4 14l6-2 4 2 6-2V5l-6 2-4-2-6 2z"/></svg>
-              HSPACE Knights Frontier 3기 이수 중
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
-              Pwnable · Reversing
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              namu1825@naver.com
-            </li>
-          </ul>
-          <div class="socials">
-            <a href="https://github.com/Manbok-aly" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-              GitHub
-            </a>
-            <a href="mailto:namu1825@naver.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-              Email
-            </a>
-          </div>
-        </aside>
-
-        <!-- Category shortcuts: the numbers in [data-count] are filled in by scripts/build.js -->
-        <nav class="quick-row reveal" aria-label="카테고리 바로가기">
-          <a class="quick" href="#dev"><span class="q-top"><span class="q-num">01</span><span class="q-count" data-count="dev">0</span></span><span class="q-name">개발</span></a>
-          <a class="quick" href="#ctf"><span class="q-top"><span class="q-num">02</span><span class="q-count" data-count="ctf">0</span></span><span class="q-name">CTF / Wargame</span></a>
-          <a class="quick" href="#bugbounty"><span class="q-top"><span class="q-num">03</span><span class="q-count" data-count="bugbounty">0</span></span><span class="q-name">Bug Bounty</span></a>
-          <a class="quick" href="#blog"><span class="q-top"><span class="q-num">04</span><span class="q-count" data-count="blog">0</span></span><span class="q-name">기술문서</span></a>
-          <a class="quick" href="#papers"><span class="q-top"><span class="q-num">05</span><span class="q-count" data-count="papers">0</span></span><span class="q-name">논문 · 컨퍼런스</span></a>
-          <a class="quick" href="#awards"><span class="q-top"><span class="q-num">06</span><span class="q-count" data-count="awards">0</span></span><span class="q-name">공모전 · 자격증</span></a>
-        </nav>
       </div>
     </section>
 
-    <!-- ===================== ABOUT ===================== -->
-    <section class="sec wrap split" id="about">
-      <div class="sec-head reveal">
-        <div class="left">
-          <span class="kicker">About</span>
-          <h2>소개</h2>
-        </div>
-      </div>
-      <div class="about-text reveal">
-        <p>
-          안녕하세요, <span class="hl">보안 개발자 Manbok</span>입니다.
-          프로그램이 어떻게 동작하고 어디서 무너지는지를 코드 수준에서 이해하는 일에 강점이 있습니다.
-          바이너리를 분석해 취약점을 찾고, 익스플로잇과 분석 도구를 직접 작성해 그 결과를 증명합니다.
-        </p>
-        <p>
-          <span class="hl">충남대학교 환경소재공학과</span>에서 <span class="hl">정보보안학과를 복수전공</span>하고 있으며,
-          현재 <span class="hl">HSPACE Knights Frontier 3기</span> 과정을 이수하고 있습니다.
-          Pwnable과 Reversing을 주력으로 CTF·워게임과 버그바운티에서 실전 역량을 쌓고 있습니다.
-        </p>
-        <p>
-          만든 것은 코드로, 배운 것은 글로 남기는 것을 원칙으로 합니다.
-          아래에 <span class="hl">개발 · CTF · 버그바운티 · 기술문서 · 논문 · 공모전</span> 여섯 분야의 결과물을 정리했습니다.
-        </p>
-      </div>
-    </section>
 
+    <!-- 아래 카테고리 섹션들은 카테고리 페이지(/<id>/)의 틀로 쓰입니다.
+         홈에는 scripts/build.js 의 HOME_SECTIONS 에 적힌 것(개인기술)만 카드로 나옵니다. -->
     <!-- ===================== 개인기술 =====================
          category: skills 인 글이 이곳에 카드로 들어갑니다. -->
     <section class="sec wrap split" id="skills">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">Skills</span>
           <h2>개인기술</h2>
-          <p class="desc">나에 대한 이야기 — 걸어온 길, 다루는 기술, 앞으로의 방향.</p>
         </div>
         <span class="count">0 posts</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-          <div class="t"><b>아직 작성된 글이 없습니다.</b><br />나에 대해 정리한 글이 생기면 이곳에 추가됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 작성된 글이 없습니다.</div>
       </div>
     </section>
 
@@ -406,17 +243,12 @@
     <section class="sec wrap split" id="dev">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">01</span>
           <h2>개발 · Development</h2>
-          <p class="desc">직접 설계하고 구현한 보안 도구, 프로젝트, 자동화 스크립트.</p>
         </div>
         <span class="count">0 projects</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
-          <div class="t"><b>아직 등록된 프로젝트가 없습니다.</b><br />진행한 개발 프로젝트가 생기면 이곳에 카드로 추가됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 등록된 프로젝트가 없습니다.</div>
       </div>
     </section>
 
@@ -424,17 +256,12 @@
     <section class="sec wrap split" id="ctf">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">02</span>
           <h2>CTF / Wargame</h2>
-          <p class="desc">대회·워게임 풀이(Write-up)와 문제 풀이 과정에서 얻은 인사이트.</p>
         </div>
         <span class="count">0 writeups</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 14l6-2 4 2 6-2V5l-6 2-4-2-6 2z"/></svg></div>
-          <div class="t"><b>아직 등록된 Write-up이 없습니다.</b><br />Dreamhack · pwnable.kr · Root-Me 등의 풀이가 쌓이면 이곳에 정리됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 등록된 Write-up이 없습니다.</div>
       </div>
     </section>
 
@@ -442,17 +269,12 @@
     <section class="sec wrap split" id="bugbounty">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">03</span>
           <h2>Bug Bounty</h2>
-          <p class="desc">책임 있는 공개(Responsible Disclosure) 원칙을 지켜 기록하는 제보 활동.</p>
         </div>
         <span class="count">0 reports</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="9" width="10" height="11" rx="5"/><path d="M12 9V6M9 6a3 3 0 0 1 6 0M4 13h3M17 13h3M4 18h3M17 18h3"/></svg></div>
-          <div class="t"><b>아직 공개된 제보 내역이 없습니다.</b><br />처리 완료된 취약점 제보(유형·대상·상태)가 생기면 이곳에 기록됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 공개된 제보 내역이 없습니다.</div>
       </div>
     </section>
 
@@ -460,17 +282,12 @@
     <section class="sec wrap split" id="blog">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">04</span>
           <h2>블로그 · 기술문서</h2>
-          <p class="desc">개념 정리, 삽질 기록, 분석 노트 — 공부한 것을 글로 남긴 문서.</p>
         </div>
         <span class="count">0 posts</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V6a2 2 0 0 1 2-2h12v16H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-          <div class="t"><b>아직 작성된 글이 없습니다.</b><br />기술 블로그 글과 정리 문서가 쌓이면 이곳에 링크로 연결됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 작성된 글이 없습니다.</div>
       </div>
     </section>
 
@@ -478,17 +295,12 @@
     <section class="sec wrap split" id="papers">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">05</span>
           <h2>논문 · 컨퍼런스</h2>
-          <p class="desc">읽은 논문 리뷰와 참석한 보안 컨퍼런스(POC·CODEGATE 등)의 기록.</p>
         </div>
         <span class="count">0 entries</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h7a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5H3zM21 5h-7a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5H21z"/></svg></div>
-          <div class="t"><b>아직 등록된 항목이 없습니다.</b><br />논문 리뷰와 컨퍼런스 참석 후기가 생기면 이곳에 정리됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 등록된 항목이 없습니다.</div>
       </div>
     </section>
 
@@ -496,38 +308,56 @@
     <section class="sec wrap split" id="awards">
       <div class="sec-head reveal">
         <div class="left">
-          <span class="kicker">06</span>
           <h2>공모전 · 자격증</h2>
-          <p class="desc">공모전 참가·수상 내역과 취득한 자격증.</p>
         </div>
         <span class="count">0 items</span>
       </div>
       <div class="grid reveal">
-        <div class="empty">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M8.5 13L7 22l5-3 5 3-1.5-9"/></svg></div>
-          <div class="t"><b>아직 등록된 내역이 없습니다.</b><br />공모전 수상·자격증(정보보안기사 등)이 생기면 이곳에 추가됩니다. <span>// coming soon</span></div>
-        </div>
+        <div class="empty">아직 등록된 내역이 없습니다.</div>
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
-    <section class="sec wrap" id="contact">
-      <div class="contact reveal">
-        <div>
-          <h2>함께 일할 기회를 찾고 있습니다</h2>
-          <p>채용·인턴십 제안과 프로젝트 협업 모두 환영합니다. 메일 주시면 빠르게 회신드리겠습니다.</p>
-        </div>
-        <div class="actions">
-          <a href="mailto:namu1825@naver.com" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            namu1825@naver.com
-          </a>
-          <a href="https://github.com/Manbok-aly" target="_blank" rel="noopener" class="btn btn-ghost">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.42.37.8 1.1.8 2.22v3.29c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-            GitHub
-          </a>
-        </div>
-      </div>
+    <!-- ===================== LOBBY =====================
+         홈 화면의 카테고리 타일. 글 수와 최신 글 제목은 scripts/build.js 가 채웁니다.
+         각 타일을 누르면 해당 카테고리 페이지(/<id>/)로 이동합니다. -->
+    <section class="wrap lobby-sec">
+      <nav class="lobby" aria-label="카테고리">
+        <a class="lobby-tile" href="#skills">
+          <span class="l-name">개인기술</span>
+          <span class="l-latest" data-latest="skills">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="skills">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#dev">
+          <span class="l-name">개발</span>
+          <span class="l-latest" data-latest="dev">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="dev">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#ctf">
+          <span class="l-name">CTF / Wargame</span>
+          <span class="l-latest" data-latest="ctf">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="ctf">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#bugbounty">
+          <span class="l-name">Bug Bounty</span>
+          <span class="l-latest" data-latest="bugbounty">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="bugbounty">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#blog">
+          <span class="l-name">블로그 · 기술문서</span>
+          <span class="l-latest" data-latest="blog">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="blog">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#papers">
+          <span class="l-name">논문 · 컨퍼런스</span>
+          <span class="l-latest" data-latest="papers">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="papers">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#awards">
+          <span class="l-name">공모전 · 자격증</span>
+          <span class="l-latest" data-latest="awards">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="awards">0</span>개의 글</span>
+        </a>
+      </nav>
     </section>
   </main>
 
@@ -543,18 +373,12 @@
     </div>
   </footer>
 
-  <button class="totop" id="totop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-  </button>
-
   <script>
-    // nav border + to-top button on scroll
+    // nav border on scroll
     var nav = document.getElementById('nav');
-    var totop = document.getElementById('totop');
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
       nav.classList.toggle('scrolled', y > 10);
-      totop.classList.toggle('show', y > 500);
     });
 
     // close mobile menu on link click

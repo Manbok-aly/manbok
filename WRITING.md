@@ -6,7 +6,7 @@
 posts/<slug>.md            글 (slug = 파일 이름 = 글 주소)
 posts/<폴더>/<slug>.md     하위 폴더도 가능 (정리용, 글 주소는 똑같이 /posts/<slug>/)
 images/<slug>/01.png       그 글에 쓰는 사진
-index.html, posts.css      디자인 템플릿 (빌드가 카테고리별 카드를 채움)
+index.html, posts.css      디자인 템플릿 (홈은 카테고리 로비, 빌드가 카테고리별 페이지를 만듦)
 scripts/build.js           빌드 스크립트 → _site/ 생성
 ```
 
@@ -24,8 +24,8 @@ scripts/build.js           빌드 스크립트 → _site/ 생성
 title: Dreamhack XSS-1 풀이        # 필수
 category: ctf                      # 필수 (아래 표 중 하나)
 date: 2026-11-07                   # 필수, YYYY-MM-DD
-summary: 목록 카드에 보일 한 줄 요약  # 선택 (없으면 본문 앞부분 사용)
-cover: ../images/dreamhack-xss-01/cover.png   # 선택, 목록 카드 썸네일
+summary: 글 목록에서 제목 옆에 보일 한 줄 요약  # 선택 (없으면 본문 앞부분 사용)
+cover: ../images/dreamhack-xss-01/cover.png   # 선택, 글 페이지 왼쪽에 보이는 썸네일
 draft: true                        # 선택, true면 사이트에 올라가지 않음
 ---
 ```

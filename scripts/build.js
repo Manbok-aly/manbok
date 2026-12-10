@@ -2,8 +2,9 @@
 //   posts/**/<slug>.md  +  images/**   ->   _site/
 // Posts may sit in subfolders of posts/ (for your own organisation); the URL is
 // always /posts/<slug>/, so file names must be unique across all folders.
-// index.html is the design template: the home page is index.html with post cards
-// filled into each category section, and every post page reuses its head, nav and footer.
+// index.html is the design template. The home page is the lobby (profile + one tile
+// per category); each category gets its own page at /<id>/ built from the matching
+// section in index.html; every post page reuses the template's head, nav and footer.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -228,8 +229,17 @@ function loadTemplate(errors, assets) {
     assets.add(file);
     $(node).attr(attr, BASE + value);
   });
+  // Category links (#ctf, ...) in the nav and lobby open the category page; #top opens the lobby.
+  $('header.nav a[href^="#"], .lobby a[href^="#"]').each((_, a) => {
+    const id = a.attribs.href.slice(1);
+    if (id === 'top') $(a).attr('href', BASE);
+    else if (CATEGORIES[id]) $(a).attr('href', `${BASE}${id}/`);
+  });
   return $.html();
 }
+
+// Categories shown directly on the lobby as a section of thumbnail cards (instead of a tile).
+const HOME_SECTIONS = new Set(['skills']);
 
 function card($, post) {
   const article = $('<article class="card post-card"></article>');
@@ -246,35 +256,65 @@ function card($, post) {
   return article;
 }
 
+// One board-style line per post: number, title (+ summary), date.
+function row($, post, number) {
+  const link = $('<a class="post-row"></a>').attr('href', post.url);
+  link.append($('<span class="r-num"></span>').text(String(number)));
+  const main = $('<span class="r-main"></span>');
+  main.append($('<span class="r-title"></span>').text(post.title));
+  if (post.summary) main.append($('<span class="r-summary"></span>').text(post.summary));
+  link.append(main);
+  link.append($('<time class="r-date"></time>').attr('datetime', post.date).text(dateFormat.format(new Date(post.date))));
+  return link;
+}
+
 function homePage(template, posts) {
   const $ = cheerio.load(template);
-  for (const [id, [, unit]] of Object.entries(CATEGORIES)) {
-    const section = $(`section#${id}`);
+  for (const id of Object.keys(CATEGORIES)) {
     const entries = posts.filter((post) => post.category === id);
-    section.find('.count').text(`${entries.length} ${unit}`);
     $(`[data-count="${id}"]`).text(String(entries.length));
+    if (entries.length) $(`[data-latest="${id}"]`).text(entries[0].title);
+    const section = $(`section#${id}`);
+    if (!HOME_SECTIONS.has(id)) { section.remove(); continue; }
+    $(`.lobby a[href="${BASE}${id}/"]`).remove();
+    const [, unit] = CATEGORIES[id];
+    section.find('.count').text(`${entries.length} ${unit}`);
     if (!entries.length) continue;
-    const grid = section.find('.grid');
+    const grid = section.find('.grid').addClass('card-grid');
     grid.find('.empty').remove();
     entries.forEach((post) => grid.append(card($, post)));
   }
   return $.html();
 }
 
+function categoryPage(template, posts, id) {
+  const $ = cheerio.load(template);
+  const [label, unit] = CATEGORIES[id];
+  $('title').text(`${label} · Manbok`);
+  $('meta[property="og:title"]').attr('content', `${label} · Manbok`);
+  const section = $(`section#${id}`);
+  const entries = posts.filter((post) => post.category === id);
+  section.find('.count').text(`${entries.length} ${unit}`);
+  section.find('.sec-head').append($('<a class="back">← 전체 카테고리</a>').attr('href', BASE));
+  if (entries.length) {
+    const grid = section.find('.grid');
+    grid.find('.empty').remove();
+    grid.append('<div class="post-row post-row-head"><span class="r-num">번호</span><span class="r-main">제목</span><span class="r-date">날짜</span></div>');
+    entries.forEach((post, index) => grid.append(row($, post, entries.length - index)));
+  }
+  $('main').empty().append(section);
+  return $.html();
+}
+
 function postPage(template, post) {
   const $ = cheerio.load(template);
   const [label] = CATEGORIES[post.category];
-  const listUrl = `${BASE}#${post.category}`;
+  const listUrl = `${BASE}${post.category}/`;
   $('title').text(`${post.title} · Manbok`);
   $('meta[name="description"]').attr('content', post.summary);
   $('meta[property="og:title"]').attr('content', post.title);
   $('meta[property="og:description"]').attr('content', post.summary);
   $('meta[property="og:type"]').attr('content', 'article');
-  // In-page anchors in the nav (#about, #ctf, #top, ...) now point back to the home page.
-  $('header.nav a[href^="#"]').each((_, a) => {
-    const hash = a.attribs.href;
-    $(a).attr('href', hash === '#top' ? BASE : BASE + hash);
-  });
   const article = $('<article class="post-article"></article>');
   const heading = $('<div class="post-heading"></div>');
   heading.append($('<a class="post-category"></a>').attr('href', listUrl).text(label));
@@ -284,7 +324,14 @@ function postPage(template, post) {
   article.append($('<p class="field-hint"></p>').append(
     $('<time></time>').attr('datetime', post.date).text(dateFormat.format(new Date(post.date)))));
   article.append($('<div class="reader-body"></div>').html(post.html));
-  $('main').empty().append($('<section class="sec wrap post-section"></section>').append(article));
+  const section = $('<section class="sec wrap post-section"></section>');
+  // Posts with a cover show it as a thumbnail in a left column (stacked on top on small screens).
+  if (post.cover) {
+    section.addClass('split');
+    section.append($('<aside class="sec-head post-side"></aside>').append(
+      $('<img class="post-thumb" alt="">').attr('src', post.cover)));
+  }
+  $('main').empty().append(section.append(article));
   return $.html();
 }
 
@@ -333,6 +380,7 @@ function main() {
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   writeFile(path.join(OUT_DIR, 'index.html'), homePage(template, posts));
+  Object.keys(CATEGORIES).forEach((id) => writeFile(path.join(OUT_DIR, id, 'index.html'), categoryPage(template, posts, id)));
   posts.forEach((post) => writeFile(path.join(OUT_DIR, 'posts', post.slug, 'index.html'), postPage(template, post)));
   // Only files referenced by published pages are copied, so draft images stay off the site.
   assets.forEach((file) => {
