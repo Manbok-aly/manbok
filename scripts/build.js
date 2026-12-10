@@ -2,8 +2,9 @@
 //   posts/**/<slug>.md  +  images/**   ->   _site/
 // Posts may sit in subfolders of posts/ (for your own organisation); the URL is
 // always /posts/<slug>/, so file names must be unique across all folders.
-// index.html is the design template: the home page is index.html with post cards
-// filled into each category section, and every post page reuses its head, nav and footer.
+// index.html is the design template. The home page is the lobby (profile + one tile
+// per category); each category gets its own page at /<id>/ built from the matching
+// section in index.html; every post page reuses the template's head, nav and footer.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -228,6 +229,12 @@ function loadTemplate(errors, assets) {
     assets.add(file);
     $(node).attr(attr, BASE + value);
   });
+  // Category links (#ctf, ...) in the nav and lobby open the category page; #top opens the lobby.
+  $('header.nav a[href^="#"], .lobby a[href^="#"]').each((_, a) => {
+    const id = a.attribs.href.slice(1);
+    if (id === 'top') $(a).attr('href', BASE);
+    else if (CATEGORIES[id]) $(a).attr('href', `${BASE}${id}/`);
+  });
   return $.html();
 }
 
@@ -248,33 +255,42 @@ function card($, post) {
 
 function homePage(template, posts) {
   const $ = cheerio.load(template);
-  for (const [id, [, unit]] of Object.entries(CATEGORIES)) {
-    const section = $(`section#${id}`);
+  for (const id of Object.keys(CATEGORIES)) {
     const entries = posts.filter((post) => post.category === id);
-    section.find('.count').text(`${entries.length} ${unit}`);
     $(`[data-count="${id}"]`).text(String(entries.length));
-    if (!entries.length) continue;
+    if (entries.length) $(`[data-latest="${id}"]`).text(entries[0].title);
+    $(`section#${id}`).remove();
+  }
+  return $.html();
+}
+
+function categoryPage(template, posts, id) {
+  const $ = cheerio.load(template);
+  const [label, unit] = CATEGORIES[id];
+  $('title').text(`${label} · Manbok`);
+  $('meta[property="og:title"]').attr('content', `${label} · Manbok`);
+  const section = $(`section#${id}`);
+  const entries = posts.filter((post) => post.category === id);
+  section.find('.count').text(`${entries.length} ${unit}`);
+  section.find('.sec-head').append($('<a class="back">← 전체 카테고리</a>').attr('href', BASE));
+  if (entries.length) {
     const grid = section.find('.grid');
     grid.find('.empty').remove();
     entries.forEach((post) => grid.append(card($, post)));
   }
+  $('main').empty().append(section);
   return $.html();
 }
 
 function postPage(template, post) {
   const $ = cheerio.load(template);
   const [label] = CATEGORIES[post.category];
-  const listUrl = `${BASE}#${post.category}`;
+  const listUrl = `${BASE}${post.category}/`;
   $('title').text(`${post.title} · Manbok`);
   $('meta[name="description"]').attr('content', post.summary);
   $('meta[property="og:title"]').attr('content', post.title);
   $('meta[property="og:description"]').attr('content', post.summary);
   $('meta[property="og:type"]').attr('content', 'article');
-  // In-page anchors in the nav (#about, #ctf, #top, ...) now point back to the home page.
-  $('header.nav a[href^="#"]').each((_, a) => {
-    const hash = a.attribs.href;
-    $(a).attr('href', hash === '#top' ? BASE : BASE + hash);
-  });
   const article = $('<article class="post-article"></article>');
   const heading = $('<div class="post-heading"></div>');
   heading.append($('<a class="post-category"></a>').attr('href', listUrl).text(label));
@@ -333,6 +349,7 @@ function main() {
 
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   writeFile(path.join(OUT_DIR, 'index.html'), homePage(template, posts));
+  Object.keys(CATEGORIES).forEach((id) => writeFile(path.join(OUT_DIR, id, 'index.html'), categoryPage(template, posts, id)));
   posts.forEach((post) => writeFile(path.join(OUT_DIR, 'posts', post.slug, 'index.html'), postPage(template, post)));
   // Only files referenced by published pages are copied, so draft images stay off the site.
   assets.forEach((file) => {

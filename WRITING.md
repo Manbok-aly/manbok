@@ -6,7 +6,7 @@
 posts/<slug>.md            글 (slug = 파일 이름 = 글 주소)
 posts/<폴더>/<slug>.md     하위 폴더도 가능 (정리용, 글 주소는 똑같이 /posts/<slug>/)
 images/<slug>/01.png       그 글에 쓰는 사진
-index.html, posts.css      디자인 템플릿 (빌드가 카테고리별 카드를 채움)
+index.html, posts.css      디자인 템플릿 (홈은 카테고리 로비, 빌드가 카테고리별 페이지를 만듦)
 scripts/build.js           빌드 스크립트 → _site/ 생성
 ```
 
