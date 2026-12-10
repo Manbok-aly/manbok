@@ -1,16 +1,10 @@
-/* Post cards and post pages, styled to match the portfolio. */
+/* Post pages, styled to match the portfolio. */
 [hidden] { display: none !important; }
 :is(a, button):focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
 .field-hint { color: var(--text-mid); font-size: .8rem; font-weight: 400; }
 
-/* ---------- cards in each category section ---------- */
-.post-card { display: flex; flex-direction: column; min-width: 0; }
-.post-card .post-cover { width: calc(100% + 48px); max-width: none; height: 200px; object-fit: cover; margin: -24px -24px 20px; background: var(--surface-2); }
-.post-card h3, .reader-title { overflow-wrap: anywhere; }
-.post-card .post-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; }
-.post-card .post-meta { color: var(--text-mid); font-size: .78rem; margin-top: 12px; }
-.post-card .foot { margin-top: auto; padding-top: 20px; }
-.post-card .foot .read-post { font-family: var(--sans); color: var(--brand); padding: 6px 0; font-size: .9rem; }
+/* ---------- shared ---------- */
+.reader-title { overflow-wrap: anywhere; }
 .post-category { color: var(--brand); font-size: .82rem; }
 
 /* ---------- post page ---------- */
@@ -75,5 +69,4 @@
   section.post-section { padding: 24px 12px; }
   .post-article { padding: 28px 20px; }
   .reader-body { margin-top: 24px; padding-top: 24px; font-size: 1rem; line-height: 1.85; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
 }

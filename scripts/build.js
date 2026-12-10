@@ -238,19 +238,16 @@ function loadTemplate(errors, assets) {
   return $.html();
 }
 
-function card($, post) {
-  const article = $('<article class="card post-card"></article>');
-  if (post.cover) article.append($('<img class="post-cover" alt="" loading="lazy">').attr('src', post.cover));
-  article.append($('<span class="post-category"></span>').text(CATEGORIES[post.category][0]));
-  article.append($('<h3></h3>').text(post.title));
-  article.append($('<p class="post-excerpt"></p>').text(post.summary || '사진으로 남긴 기록입니다.'));
-  if (post.imageCount) article.append($('<p class="post-meta"></p>').text(`사진 ${post.imageCount}장`));
-  const foot = $('<div class="foot"></div>');
-  foot.append($('<time class="date"></time>').attr('datetime', post.date).text(dateFormat.format(new Date(post.date))));
-  foot.append($('<a class="read-post">자세히 보기 →</a>')
-    .attr('href', post.url).attr('aria-label', `${post.title} 자세히 보기`));
-  article.append(foot);
-  return article;
+// One board-style line per post: number, title (+ summary), date.
+function row($, post, number) {
+  const link = $('<a class="post-row"></a>').attr('href', post.url);
+  link.append($('<span class="r-num"></span>').text(String(number)));
+  const main = $('<span class="r-main"></span>');
+  main.append($('<span class="r-title"></span>').text(post.title));
+  if (post.summary) main.append($('<span class="r-summary"></span>').text(post.summary));
+  link.append(main);
+  link.append($('<time class="r-date"></time>').attr('datetime', post.date).text(dateFormat.format(new Date(post.date))));
+  return link;
 }
 
 function homePage(template, posts) {
@@ -276,7 +273,8 @@ function categoryPage(template, posts, id) {
   if (entries.length) {
     const grid = section.find('.grid');
     grid.find('.empty').remove();
-    entries.forEach((post) => grid.append(card($, post)));
+    grid.append('<div class="post-row post-row-head"><span class="r-num">번호</span><span class="r-main">제목</span><span class="r-date">날짜</span></div>');
+    entries.forEach((post, index) => grid.append(row($, post, entries.length - index)));
   }
   $('main').empty().append(section);
   return $.html();
