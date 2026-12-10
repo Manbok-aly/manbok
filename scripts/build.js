@@ -298,7 +298,14 @@ function postPage(template, post) {
   article.append($('<p class="field-hint"></p>').append(
     $('<time></time>').attr('datetime', post.date).text(dateFormat.format(new Date(post.date)))));
   article.append($('<div class="reader-body"></div>').html(post.html));
-  $('main').empty().append($('<section class="sec wrap post-section"></section>').append(article));
+  const section = $('<section class="sec wrap post-section"></section>');
+  // Posts with a cover show it as a thumbnail in a left column (stacked on top on small screens).
+  if (post.cover) {
+    section.addClass('split');
+    section.append($('<aside class="sec-head post-side"></aside>').append(
+      $('<img class="post-thumb" alt="">').attr('src', post.cover)));
+  }
+  $('main').empty().append(section.append(article));
   return $.html();
 }
 

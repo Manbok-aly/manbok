@@ -13,6 +13,10 @@
   background: var(--bg-2); color: var(--text); border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+.post-section.split .post-article { margin: 0; max-width: none; }
+.post-side { width: 100%; }
+.post-thumb { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); display: block; }
+@media (max-width: 960px) { .post-thumb { max-width: 360px; } }
 .post-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .post-heading a:hover { color: var(--brand); }
 .post-back { color: var(--text-mid); font-size: .86rem; }

@@ -25,7 +25,7 @@ title: Dreamhack XSS-1 풀이        # 필수
 category: ctf                      # 필수 (아래 표 중 하나)
 date: 2026-11-07                   # 필수, YYYY-MM-DD
 summary: 글 목록에서 제목 옆에 보일 한 줄 요약  # 선택 (없으면 본문 앞부분 사용)
-cover: ../images/dreamhack-xss-01/cover.png   # 선택, 대표 이미지 (현재 목록에는 표시되지 않음)
+cover: ../images/dreamhack-xss-01/cover.png   # 선택, 글 페이지 왼쪽에 보이는 썸네일
 draft: true                        # 선택, true면 사이트에 올라가지 않음
 ---
 ```
