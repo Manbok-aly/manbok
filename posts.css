@@ -69,7 +69,6 @@
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 14px; }
-  .nav-links a.nav-cta { margin: 6px 0 0; text-align: center; }
   .nav-toggle { display: inline-block; }
 }
 @media (max-width: 680px) {
