@@ -238,8 +238,8 @@ function loadTemplate(errors, assets) {
   return $.html();
 }
 
-// Categories whose page shows thumbnail cards instead of the board-style list.
-const CARD_CATEGORIES = new Set(['skills']);
+// Categories shown directly on the lobby as a section of thumbnail cards (instead of a tile).
+const HOME_SECTIONS = new Set(['skills']);
 
 function card($, post) {
   const article = $('<article class="card post-card"></article>');
@@ -274,7 +274,15 @@ function homePage(template, posts) {
     const entries = posts.filter((post) => post.category === id);
     $(`[data-count="${id}"]`).text(String(entries.length));
     if (entries.length) $(`[data-latest="${id}"]`).text(entries[0].title);
-    $(`section#${id}`).remove();
+    const section = $(`section#${id}`);
+    if (!HOME_SECTIONS.has(id)) { section.remove(); continue; }
+    $(`.lobby a[href="${BASE}${id}/"]`).remove();
+    const [, unit] = CATEGORIES[id];
+    section.find('.count').text(`${entries.length} ${unit}`);
+    if (!entries.length) continue;
+    const grid = section.find('.grid').addClass('card-grid');
+    grid.find('.empty').remove();
+    entries.forEach((post) => grid.append(card($, post)));
   }
   return $.html();
 }
@@ -291,13 +299,8 @@ function categoryPage(template, posts, id) {
   if (entries.length) {
     const grid = section.find('.grid');
     grid.find('.empty').remove();
-    if (CARD_CATEGORIES.has(id)) {
-      grid.addClass('card-grid');
-      entries.forEach((post) => grid.append(card($, post)));
-    } else {
-      grid.append('<div class="post-row post-row-head"><span class="r-num">번호</span><span class="r-main">제목</span><span class="r-date">날짜</span></div>');
-      entries.forEach((post, index) => grid.append(row($, post, entries.length - index)));
-    }
+    grid.append('<div class="post-row post-row-head"><span class="r-num">번호</span><span class="r-main">제목</span><span class="r-date">날짜</span></div>');
+    entries.forEach((post, index) => grid.append(row($, post, entries.length - index)));
   }
   $('main').empty().append(section);
   return $.html();

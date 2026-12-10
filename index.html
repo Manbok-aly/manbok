@@ -80,7 +80,7 @@
 
     /* ===================== LOBBY ===================== */
     .lobby-sec { padding-block: 32px 24px; }
-    .lobby { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .lobby { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
     .lobby-tile {
       display: flex; flex-direction: column; gap: 6px; min-height: 150px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
@@ -129,7 +129,7 @@
     .post-row-head .r-main { justify-content: center; }
     .post-row-head .r-date { min-width: 6.5em; text-align: center; }
 
-    /* cards (used by categories listed in CARD_CATEGORIES in scripts/build.js) */
+    /* cards (lobby sections listed in HOME_SECTIONS in scripts/build.js) */
     .grid.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-content: start; border-top: 0; }
     .card {
       position: relative; background: var(--surface); border: 1px solid var(--border);
@@ -208,50 +208,8 @@
     </section>
 
 
-    <!-- ===================== LOBBY =====================
-         홈 화면의 카테고리 타일. 글 수와 최신 글 제목은 scripts/build.js 가 채웁니다.
-         각 타일을 누르면 해당 카테고리 페이지(/<id>/)로 이동합니다. -->
-    <section class="wrap lobby-sec">
-      <nav class="lobby" aria-label="카테고리">
-        <a class="lobby-tile" href="#skills">
-          <span class="l-name">개인기술</span>
-          <span class="l-latest" data-latest="skills">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="skills">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#dev">
-          <span class="l-name">개발</span>
-          <span class="l-latest" data-latest="dev">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="dev">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#ctf">
-          <span class="l-name">CTF / Wargame</span>
-          <span class="l-latest" data-latest="ctf">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="ctf">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#bugbounty">
-          <span class="l-name">Bug Bounty</span>
-          <span class="l-latest" data-latest="bugbounty">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="bugbounty">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#blog">
-          <span class="l-name">블로그 · 기술문서</span>
-          <span class="l-latest" data-latest="blog">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="blog">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#papers">
-          <span class="l-name">논문 · 컨퍼런스</span>
-          <span class="l-latest" data-latest="papers">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="papers">0</span>개의 글</span>
-        </a>
-        <a class="lobby-tile" href="#awards">
-          <span class="l-name">공모전 · 자격증</span>
-          <span class="l-latest" data-latest="awards">아직 글이 없습니다</span>
-          <span class="l-count"><span data-count="awards">0</span>개의 글</span>
-        </a>
-      </nav>
-    </section>
-
-    <!-- 아래 카테고리 섹션들은 카테고리 페이지(/<id>/)의 틀로 쓰이며 홈에는 나오지 않습니다. -->
+    <!-- 아래 카테고리 섹션들은 카테고리 페이지(/<id>/)의 틀로 쓰입니다.
+         홈에는 scripts/build.js 의 HOME_SECTIONS 에 적힌 것(개인기술)만 카드로 나옵니다. -->
     <!-- ===================== 개인기술 =====================
          category: skills 인 글이 이곳에 카드로 들어갑니다. -->
     <section class="sec wrap split" id="skills">
@@ -344,6 +302,48 @@
       </div>
     </section>
 
+    <!-- ===================== LOBBY =====================
+         홈 화면의 카테고리 타일. 글 수와 최신 글 제목은 scripts/build.js 가 채웁니다.
+         각 타일을 누르면 해당 카테고리 페이지(/<id>/)로 이동합니다. -->
+    <section class="wrap lobby-sec">
+      <nav class="lobby" aria-label="카테고리">
+        <a class="lobby-tile" href="#skills">
+          <span class="l-name">개인기술</span>
+          <span class="l-latest" data-latest="skills">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="skills">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#dev">
+          <span class="l-name">개발</span>
+          <span class="l-latest" data-latest="dev">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="dev">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#ctf">
+          <span class="l-name">CTF / Wargame</span>
+          <span class="l-latest" data-latest="ctf">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="ctf">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#bugbounty">
+          <span class="l-name">Bug Bounty</span>
+          <span class="l-latest" data-latest="bugbounty">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="bugbounty">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#blog">
+          <span class="l-name">블로그 · 기술문서</span>
+          <span class="l-latest" data-latest="blog">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="blog">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#papers">
+          <span class="l-name">논문 · 컨퍼런스</span>
+          <span class="l-latest" data-latest="papers">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="papers">0</span>개의 글</span>
+        </a>
+        <a class="lobby-tile" href="#awards">
+          <span class="l-name">공모전 · 자격증</span>
+          <span class="l-latest" data-latest="awards">아직 글이 없습니다</span>
+          <span class="l-count"><span data-count="awards">0</span>개의 글</span>
+        </a>
+      </nav>
+    </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
