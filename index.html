@@ -77,7 +77,6 @@
     .avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-light); background: var(--surface-2); }
     .avatar-fallback { display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.6rem; font-weight: 700; color: var(--brand); }
     .profile-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
-    .handle { font-family: var(--mono); color: var(--text-dim); font-size: .84rem; }
 
     /* ===================== SECTIONS ===================== */
     section.sec { padding-block: 56px; scroll-margin-top: calc(var(--nav-h) + 8px); }
@@ -167,10 +166,7 @@
       <div class="profile-row">
         <img class="avatar" src="profile.webp" alt="Manbok 프로필 사진"
              onerror="this.outerHTML='<div class=&quot;avatar avatar-fallback&quot;>M</div>'" />
-        <div>
-          <h1 class="profile-name">Manbok</h1>
-          <div class="handle">Security Developer · Pwnable · Reversing</div>
-        </div>
+        <h1 class="profile-name">Manbok</h1>
       </div>
     </section>
 
