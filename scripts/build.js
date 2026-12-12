@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import matter from 'gray-matter';
 import yaml from 'js-yaml';
+import hljs from 'highlight.js';
 import MarkdownIt from 'markdown-it';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,6 +83,34 @@ const matterOptions = {
 // Only the site owner writes posts, so this is trusted content.
 // Code spans and code blocks are still shown as text.
 const md = new MarkdownIt({ html: true, linkify: true });
+md.renderer.rules.fence = (tokens, idx) => highlightCode(tokens[idx].content, md.utils.unescapeAll(tokens[idx].info));
+
+// Code blocks get syntax colours at build time (no script on the page).
+// ```python, ```c, ```bash ... use that language. A block with no language is
+// guessed from a few common ones and stays plain text when the guess is weak
+// (logs, hex dumps). ```md / ```text and unknown names stay plain text.
+const PLAIN_LANGS = new Set(['md', 'markdown', 'text', 'txt', 'plain', 'plaintext']);
+const GUESS_LANGS = ['python', 'c', 'cpp', 'bash', 'shell', 'javascript', 'json', 'powershell'];
+const LANG_LABELS = { py: 'python', sh: 'bash', js: 'javascript', ts: 'typescript', ps1: 'powershell' };
+
+function highlightCode(code, info) {
+  const lang = (info || '').trim().split(/\s+/)[0].toLowerCase();
+  const escaped = md.utils.escapeHtml(code);
+  const block = (html, label, cls = '') => {
+    const head = `<div class="code-head"><span class="code-lang">${md.utils.escapeHtml(label)}</span>`
+      + '<button type="button" class="code-copy" aria-label="코드 복사">복사</button></div>';
+    return `<div class="code-block">${head}<pre><code class="hljs${cls}">${html}</code></pre></div>`;
+  };
+  if (lang && !PLAIN_LANGS.has(lang) && hljs.getLanguage(lang)) {
+    const name = LANG_LABELS[lang] || lang;
+    return block(hljs.highlight(code, { language: lang, ignoreIllegals: true }).value, name, ` language-${lang}`);
+  }
+  if (!lang) {
+    const guess = hljs.highlightAuto(code, GUESS_LANGS);
+    if (guess.language && guess.relevance >= 8) return block(guess.value, '', ` language-${guess.language}`);
+  }
+  return block(escaped, '');
+}
 
 // Turn an image path written relative to posts/<slug>.md (as Obsidian expects)
 // into a site URL, and remember the file so it gets copied. Returns null on error.
@@ -332,8 +361,19 @@ function postPage(template, post) {
       $('<img class="post-thumb" alt="">').attr('src', post.cover)));
   }
   $('main').empty().append(section.append(article));
+  if (post.html.includes('class="code-copy"')) $('body').append(`<script>${COPY_SCRIPT}</script>`);
   return $.html();
 }
+
+// "복사" button on code blocks.
+const COPY_SCRIPT = `document.querySelectorAll('.code-copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var code = btn.closest('.code-block').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1500);
+    });
+  });
+});`;
 
 // ---------------------------------------------------------------- main
 
