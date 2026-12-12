@@ -67,17 +67,19 @@
 .reader-body .code-copy { font: inherit; color: var(--text-mid); background: none; border: 1px solid var(--border-light); border-radius: 4px; padding: 1px 8px; cursor: pointer; }
 .reader-body .code-copy:hover { color: var(--brand); border-color: var(--brand); }
 .reader-body pre { margin: 0; padding: 16px 20px; overflow-x: auto; line-height: 1.6; tab-size: 4; }
-.reader-body pre code { display: block; width: max-content; min-width: 100%; background: none; border: 0; padding: 0; font-size: .9rem; color: #e6e6e6; overflow-wrap: normal; white-space: pre; }
-/* Syntax colours (dark, muted; keywords use the site's yellow) */
-.hljs-keyword, .hljs-selector-tag, .hljs-meta .hljs-keyword, .hljs-doctag { color: #facc15; }
-.hljs-string, .hljs-regexp, .hljs-meta .hljs-string, .hljs-addition { color: #a3d9a5; }
-.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #f5a97f; }
-.hljs-title, .hljs-title.function_, .hljs-section { color: #8ab4f8; }
-.hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-property { color: #7dd3fc; }
-.hljs-comment, .hljs-quote { color: #8a8a8a; font-style: italic; }
-.hljs-meta, .hljs-tag, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #c4a7e7; }
-.hljs-params { color: #e6e6e6; }
-.hljs-deletion { color: #f28b82; }
+.reader-body pre code { display: block; width: max-content; min-width: 100%; background: none; border: 0; padding: 0; font-size: .9rem; overflow-wrap: normal; white-space: pre; }
+/* Syntax colours, close to VS Code's Dark+ theme */
+.reader-body pre code.hljs { color: #d4d4d4; }
+.hljs-keyword, .hljs-meta, .hljs-meta .hljs-keyword { color: #c586c0; }
+.hljs-type, .hljs-literal, .hljs-selector-tag, .hljs-tag, .hljs-name, .hljs-doctag { color: #569cd6; }
+.hljs-built_in, .hljs-title.class_, .hljs-class .hljs-title { color: #4ec9b0; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #dcdcaa; }
+.hljs-string, .hljs-regexp, .hljs-meta .hljs-string, .hljs-char.escape_ { color: #ce9178; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #b5cea8; }
+.hljs-variable, .hljs-template-variable, .hljs-params, .hljs-attr, .hljs-attribute, .hljs-property { color: #9cdcfe; }
+.hljs-comment, .hljs-quote { color: #6a9955; }
+.hljs-addition { color: #b5cea8; }
+.hljs-deletion { color: #ce9178; }
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: 700; }
 .reader-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .9em; line-height: 1.7; }
