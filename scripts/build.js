@@ -6,6 +6,7 @@
 // per category); each category gets its own page at /<id>/ built from the matching
 // section in index.html; every post page reuses the template's head, nav and footer.
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -256,7 +257,11 @@ function loadTemplate(errors, assets) {
       return;
     }
     assets.add(file);
-    $(node).attr(attr, BASE + value);
+    // Stylesheets get ?v=<content hash> so browsers fetch the new file after each change
+    // instead of showing a cached old one.
+    const version = node.name === 'link' && /\.css$/i.test(file)
+      ? `?v=${createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 10)}` : '';
+    $(node).attr(attr, BASE + value + version);
   });
   // Category links (#ctf, ...) in the nav and lobby open the category page; #top opens the lobby.
   $('header.nav a[href^="#"], .lobby a[href^="#"]').each((_, a) => {
