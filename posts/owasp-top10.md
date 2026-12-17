@@ -113,3 +113,4 @@ OWASP-A03에는 `취약한 종속성 관리`라는 관련 페이지가 존재합
 - https://owasp.org/projects/dependency-track
 - https://unit42.paloaltonetworks.com/npm-supply-chain-attack/
 - https://www.akamai.com/ko/blog/security-research/mini-shai-hulud-worm-returns-goes-public
+- https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
