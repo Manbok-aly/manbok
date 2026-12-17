@@ -1,7 +1,7 @@
 ---
 title: "OWASP Top 10:2025 - A03"
 category: blog
-date: 2026-11-21
+date: 2026-12-18
 summary: A03:2025 Software Supply Chain Failures
 cover: # 선택, 목록 카드 썸네일
 draft: false # 선택, true면 사이트에 올라가지 않음
